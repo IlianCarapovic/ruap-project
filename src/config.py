@@ -28,5 +28,5 @@ TEST_CITIES = {
 ALL_CITIES = {**TRAIN_CITIES, **TEST_CITIES}
 
 # probno razdoblje, kasnije ga proširi
-START_DATE = "2025-01-01"
-END_DATE = "2025-01-07"
+START_DATE = "2022-01-01"
+END_DATE = "2026-11-31"
