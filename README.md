@@ -1,4 +1,3 @@
-# ruap-project
 # Tomorrow's Weather: ML Services in the Cloud
 
 A web application where the user enters a city and gets three predictions for
