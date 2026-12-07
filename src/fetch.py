@@ -42,7 +42,6 @@ def fetch_chunk(name: str, start_date: str, end_date: str) -> pd.DataFrame:
     return df
 
 def fetch_city(name: str, start_date: str, end_date: str) -> pd.DataFrame:
-    """Vrati satne podatke za jedan grad, godinu po godinu."""
     parts = []
     for start, end in year_ranges(start_date, end_date):
         print(f"  {name}: {start} -> {end}")
@@ -54,7 +53,6 @@ def save_raw(df: pd.DataFrame, name: str) -> None:
     config.RAW_DIR.mkdir(parents=True, exist_ok=True)
     path = config.RAW_DIR/f"{name}.csv"
     df.to_csv(path, index=False)
-
 
 def main() -> None:
     for name in config.ALL_CITIES.keys():
