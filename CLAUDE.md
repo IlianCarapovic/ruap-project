@@ -19,6 +19,22 @@ Answer in Croatian. Code, comments, names and commit messages in English. Be bri
 - git add + commit with a clear English message when I say "commit" or a step is done.
   Never push unless I say "push".
  
+## Token economy
+- Don't explore the repo: the layout is below. Read only the files I name or that the task needs.
+- Don't re-read a file you already read in this session unless it changed.
+- No recaps or summaries after a task; one line "done + what changed" is enough.
+- When running scripts, trim output (`| tail -20`) and print shapes/summaries, never whole DataFrames.
+- To look into a notebook, print only cell sources with a short python snippet, not outputs.
+- Don't spawn subagents unless I ask.
+- If a task would need many files or a long run, say so in one line and ask first.
+ 
+## Models
+- Default model is `opusplan` (set in .claude/settings.json): Opus in plan mode, Sonnet otherwise.
+- If I ask something hard (feature design, data split, why a model performs badly) and we're NOT in plan mode,
+  tell me in one line: "Ovo je teže, prebaci na plan mode (Shift+Tab)."
+- If I'm on `opus` for simple stuff (explanations, small errors, commits, README), remind me in one line
+  that `/model` → `sonnet` or `haiku` is enough, and to switch back to `opusplan` afterwards.
+ 
 ## Goal
 City → predictions for TOMORROW: max temperature (regression), rain yes/no + probability
 (classification), max wind (regression). Each model is its own web service with its own API;
@@ -46,7 +62,7 @@ City → predictions for TOMORROW: max temperature (regression), rain yes/no + p
  
 ## Status (update after each step)
 - [x] fetch, hourly→daily
-- [~] EDA (wind and precipitation analysis done, EDA uses rain = precip_sum >= 1 mm)
+- [x] EDA (distributions, persistence, rain persistence, seasonality, Spearman correlation; rain = precip_sum >= 1 mm)
 - [ ] features · baselines · models · 3 services · client · README results
  
 ## Open questions

@@ -1,0 +1,10 @@
+{
+  "model": "opusplan",
+  "permissions": {
+    "deny": [
+      "Read(./data/**)",
+      "Read(./.venv/**)",
+      "Read(./**/.ipynb_checkpoints/**)"
+    ]
+  }
+}
