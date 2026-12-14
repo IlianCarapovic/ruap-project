@@ -9,6 +9,7 @@ forecast.
 
 University project for Service Computing and Data Analysis (RUAP),
 FERIT Osijek.
+
 Authors: Ilian Čarapović, Marko Bosanac, Marin Krešo
 
 ## Models
