@@ -64,7 +64,31 @@ City → predictions for TOMORROW: max temperature (regression), rain yes/no + p
 - [x] fetch, hourly→daily
 - [x] EDA (distributions, persistence, rain persistence, seasonality, Spearman correlation; rain = precip_sum >= 1 mm)
 - [ ] features · baselines · models · 3 services · client · README results
- 
+
+## Grading criteria (criteria/criteria.pdf; * = mandatory)
+Mandatory:
+- [~] Problem + dataset description* (EDA exists, text goes to README)
+- [~] Cleaning/formatting* (done in daily.csv; document scaling/encoding when used; `city` is NOT a feature)
+- [ ] Tune hyperparameters of >= 5 algorithms* (Ridge/LogReg, kNN, RandomForest, GradientBoosting/XGBoost, MLP)
+- [ ] Thorough comparison of algorithms* (baselines + 5 models, all metrics, multiple splits; results table in CSV)
+- [ ] Deploy as REST API* (3 FastAPI services)
+- [ ] Client input UI* + [ ] communication with deployed models*
+
+Extras we WILL do:
+- [x] Descriptive statistics (EDA)
+- [ ] Literature review (5-8 sources, notes in `docs/literature.md`)
+- [ ] Inferential statistics (Kruskal-Wallis/ANOVA between cities, chi-square rain today->tomorrow, Mann-Whitney winter vs summer, CIs)
+- [ ] Class imbalance for rain (class_weight vs over/undersampling vs threshold tuning)
+- [ ] Feature selection (filter: mutual information; wrapper: RFE/permutation importance)
+- [ ] Repeated experiments with different splits (TimeSeriesSplit + leave-city-out, fixed seeds)
+- [ ] Comparison with literature/external: Open-Meteo forecast as benchmark
+- [ ] Database (SQLite) for user records (query history, saved cities)
+- [ ] Own API with GET endpoints from the DB (history, accuracy stats)
+- [ ] App testing (pytest: leakage test for features, API tests)
+- [ ] UX: accuracy chart of our models vs Open-Meteo, stats per city
+
+Optional (only if time): auth (JWT), own algorithm variant (stacking/ensemble), gamification/wiki.
+
 ## Open questions
 Rain threshold final (1 mm)? Local FastAPI vs Azure ML? temp_max vs temp_mean?
  
