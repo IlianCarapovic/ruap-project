@@ -15,6 +15,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.ensemble import GradientBoostingClassifier, GradientBoostingRegressor
+from sklearn.neural_network import MLPClassifier, MLPRegressor
 
 from src import config, evaluate
 from src.split import feature_columns, load_features, time_city_split
@@ -58,6 +59,14 @@ MODELS = {
                  {"model__learning_rate": [0.05, 0.1, 0.2]}),
         "rain": (GradientBoostingClassifier(n_estimators=100, random_state=SEED),
                  {"model__learning_rate": [0.05, 0.1, 0.2]}),
+    },
+    "mlp": {
+        "temp": (MLPRegressor(max_iter=500, random_state=SEED),
+                 {"model__hidden_layer_sizes": [(32,), (64,), (64, 32)]}),
+        "wind": (MLPRegressor(max_iter=1000, random_state=SEED),
+                 {"model__hidden_layer_sizes": [(32,), (64,), (64, 32)]}),
+        "rain": (MLPClassifier(max_iter=500, random_state=SEED),
+                 {"model__hidden_layer_sizes": [(32,), (64,), (64, 32)]}),
     },
 }
 
