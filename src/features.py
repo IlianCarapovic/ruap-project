@@ -67,6 +67,48 @@ def hourly_to_daily(df: pd.DataFrame) -> pd.DataFrame:
     return daily.sort_values(["city", "date"]).reset_index(drop=True)
 
 
+def add_targets(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.sort_values(["city", "date"]).copy()
+    g = df.groupby("city")
+    df["target_temp_max"] = g["temp_max"].shift(-1)
+    df["target_wind_max"] = g["wind_max"].shift(-1)
+    df["target_rain"] = (g["precip_sum"].shift(-1) >= 1).astype(float)
+    df.loc[df["target_temp_max"].isna(), "target_rain"] = np.nan
+    return df
+
+
+def add_lag_features(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    g = df.groupby("city")
+    for col in ["temp_max", "wind_max", "precip_sum", "pressure_mean"]:
+        for k in (1, 2, 3):
+            df[f"{col}_lag{k}"] = g[col].shift(k)
+    df["pressure_change_1d"] = df["pressure_mean"] - df["pressure_mean_lag1"]
+    return df
+
+
+def add_rolling_features(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    g = df.groupby("city")
+    for col, name in [("temp_max", "temp_max"), ("wind_max", "wind_max"), ("precip_sum", "precip")]:
+        df[f"{name}_roll7_mean"] = g[col].transform(lambda s: s.rolling(7, min_periods=7).mean())
+    df["precip_roll7_sum"] = g["precip_sum"].transform(lambda s: s.rolling(7, min_periods=7).sum())
+    return df
+
+
+def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    doy = pd.to_datetime(df["date"]).dt.dayofyear
+    df["doy_sin"] = np.sin(2 * np.pi * doy / 365.25)
+    df["doy_cos"] = np.cos(2 * np.pi * doy / 365.25)
+    return df
+
+
+def build_features(daily: pd.DataFrame) -> pd.DataFrame:
+    daily = daily.sort_values(["city", "date"])
+    return add_calendar_features(add_rolling_features(add_lag_features(daily)))
+
+
 def main() -> None:
     raw = load_raw()
     check_hourly(raw)
@@ -74,6 +116,10 @@ def main() -> None:
     save_processed(daily, "daily")
     print(daily.shape)
     print(daily.isna().sum())
+
+    feats = add_targets(build_features(daily)).dropna().reset_index(drop=True)
+    save_processed(feats, "features")
+    print(feats.shape)
 
 
 if __name__ == "__main__":

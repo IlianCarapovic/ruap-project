@@ -3,7 +3,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
-
+RESULTS_DIR = ROOT / "results"
 API_URL = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 HOURLY_VARS = ["temperature_2m", "precipitation", "wind_speed_10m", "pressure_msl", "relative_humidity_2m", "cloud_cover", "wind_direction_10m"]
 
@@ -27,6 +27,5 @@ TEST_CITIES = {
 
 ALL_CITIES = {**TRAIN_CITIES, **TEST_CITIES}
 
-# probno razdoblje, kasnije ga proširi
 START_DATE = "2022-01-01"
 END_DATE = "2026-11-30"
