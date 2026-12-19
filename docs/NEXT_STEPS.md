@@ -4,6 +4,24 @@ Status: data pipeline, split, metrics, baselines and the shared training loop
 (`src/train.py`) are done. One model (`linear`: Ridge / LogisticRegression) is
 already tuned and evaluated, so the whole flow is verified.
 
+## Git workflow (important)
+
+Work ONLY on the branch `models-knn-rf-mlp`, never directly on `main`.
+
+    git pull
+    git checkout models-knn-rf-mlp
+    # ... edit, run, then:
+    git add src/train.py results
+    git commit -m "Add kNN model"        # commit after each model
+    git push                              # pushes to the branch, not main
+
+When all three models are done, open a Pull Request on GitHub:
+`models-knn-rf-mlp` -> `main`. Do NOT merge it yourself: wait for review
+(leakage check, rules below). After the merge, `git checkout main && git pull`.
+
+If `git pull` reports a conflict in `src/train.py`, stop and ask; do not
+resolve it blindly.
+
 ## Setup (once)
 
     git pull
