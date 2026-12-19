@@ -13,6 +13,7 @@ from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
 from src import config, evaluate
 from src.split import feature_columns, load_features, time_city_split
@@ -40,6 +41,14 @@ MODELS = {
         "temp": (KNeighborsRegressor(), {"model__n_neighbors": [5, 15, 30]}),
         "wind": (KNeighborsRegressor(), {"model__n_neighbors": [5, 15, 30]}),
         "rain": (KNeighborsClassifier(), {"model__n_neighbors": [5, 15, 30]}),
+    },
+    "rf": {
+        "temp": (RandomForestRegressor(n_estimators=100, random_state=SEED),
+                 {"model__max_depth": [8, 16, None]}),
+        "wind": (RandomForestRegressor(n_estimators=100, random_state=SEED),
+                 {"model__max_depth": [8, 16, None]}),
+        "rain": (RandomForestClassifier(n_estimators=100, random_state=SEED),
+                 {"model__max_depth": [8, 16, None]}),
     },
 }
 
