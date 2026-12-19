@@ -67,7 +67,7 @@ City → predictions for TOMORROW: max temperature (regression), rain yes/no + p
 - [x] baselines (persistence; results/*.csv)
 - [x] features (daily -> features.csv, lag/rolling/calendar)
 - [x] train.py (shared loop, Pipeline + TimeSeriesSplit tuning, merged results CSVs) + linear model (Ridge/LogReg)
-- [ ] models kNN, RandomForest, GradientBoosting, MLP · 3 services · client · README results
+- [ ] models kNN, RandomForest, GradientBoosting, MLP + class imbalance + save models/*.joblib (colleague) · 3 services (owner + colleague) · client (Kreso) · README results
 
 ## Grading criteria (criteria/criteria.pdf; * = mandatory)
 Mandatory:

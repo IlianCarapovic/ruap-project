@@ -32,8 +32,9 @@ resolve it blindly.
 
 ## Task 1: add models (main task)
 
-Add entries to `MODELS` in `src/train.py`: **kNN, RandomForest, MLP**
-(GradientBoosting/XGBoost is taken by the other teammate).
+Add entries to `MODELS` in `src/train.py`: **kNN, RandomForest, GradientBoosting,
+MLP** (use scikit-learn's `GradientBoostingRegressor/Classifier` or
+`HistGradientBoosting*`; XGBoost only if you add it to `requirements.txt`).
 
 Each entry has the same shape: one `(estimator, param_grid)` per target.
 
@@ -57,6 +58,25 @@ Rules:
 Done when: `results/{temp,wind,rain}_results.csv` contain rows for the model on
 `val` and `test`, with `best_params`. Commit `src/train.py` and `results/`.
 
+## Task 1b: class imbalance for rain
+
+Rain F1 at threshold 0.5 is below the baseline. Compare (a) `class_weight="balanced"`
+(b) tuning the decision threshold on `val` (c) optionally over/undersampling.
+Report the comparison as extra rows in `results/rain_results.csv` (e.g. model name
+`rf_balanced`). Never tune the threshold on the test cities.
+
+## Task 1c: save the best models (needed for the services)
+
+After the comparison, save the best fitted `Pipeline` (scaler + model) per target:
+
+    joblib.dump(search.best_estimator_, config.ROOT / "models" / f"{name}_{target}.joblib")
+
+Add this to `run_model` (create `models/` if missing). Then pick the best model per
+target by validation score and save it as `models/temp.joblib`, `models/wind.joblib`,
+`models/rain.joblib`: these exact names are what the FastAPI services will load.
+If a file is larger than ~50 MB, add it to `.gitignore` and document in the README
+how to regenerate it. Add `joblib` to `requirements.txt`.
+
 ## Task 2 (can run in parallel): extras without model dependencies
 
 - `docs/literature.md`: 5-8 sources on weather prediction with ML, 3-4 lines each
@@ -76,6 +96,9 @@ Done when: `results/{temp,wind,rain}_results.csv` contain rows for the model on
 
 ## Later (not yet)
 
-Feature selection, repeated splits, pytest (leakage test), the 3 FastAPI
-services, the client and the SQLite database. Add `joblib`, `fastapi` and
-`uvicorn` to `requirements.txt` when those start.
+After the models are saved: the 3 FastAPI services (built together by the two
+ML teammates), the web client (Kreso), SQLite database, pytest. Add `fastapi`
+and `uvicorn` to `requirements.txt` when the services start.
+
+Ask the repo owner before starting the services: the API contract (request and
+response JSON) is agreed first so the client can be built against mocks.
