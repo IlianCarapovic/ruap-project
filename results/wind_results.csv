@@ -1,0 +1,3 @@
+model,target,split,mae,rmse
+persistence,wind,val,5.462162162162162,8.171094221753949
+persistence,wind,test,4.433081655480984,6.047566624729067

@@ -3,6 +3,7 @@ import requests
 from src import config
 import time
 
+
 def year_ranges(start_date: str, end_date: str) -> list[tuple[str, str]]:
     ranges = []
     for year in range(int(start_date[:4]), int(end_date[:4]) + 1):
@@ -10,6 +11,7 @@ def year_ranges(start_date: str, end_date: str) -> list[tuple[str, str]]:
         end = min(end_date, f"{year}-12-31")
         ranges.append((start, end))
     return ranges
+
 
 def fetch_chunk(name: str, start_date: str, end_date: str) -> pd.DataFrame:
     city = config.ALL_CITIES[name]
@@ -41,6 +43,7 @@ def fetch_chunk(name: str, start_date: str, end_date: str) -> pd.DataFrame:
 
     return df
 
+
 def fetch_city(name: str, start_date: str, end_date: str) -> pd.DataFrame:
     parts = []
     for start, end in year_ranges(start_date, end_date):
@@ -49,10 +52,12 @@ def fetch_city(name: str, start_date: str, end_date: str) -> pd.DataFrame:
         time.sleep(2)
     return pd.concat(parts, ignore_index=True)
 
+
 def save_raw(df: pd.DataFrame, name: str) -> None:
     config.RAW_DIR.mkdir(parents=True, exist_ok=True)
     path = config.RAW_DIR/f"{name}.csv"
     df.to_csv(path, index=False)
+
 
 def main() -> None:
     for name in config.ALL_CITIES.keys():

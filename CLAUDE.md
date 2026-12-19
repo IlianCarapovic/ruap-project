@@ -64,7 +64,8 @@ City → predictions for TOMORROW: max temperature (regression), rain yes/no + p
 - [x] fetch, hourly→daily
 - [x] EDA (distributions, persistence, rain persistence, seasonality, Spearman correlation; rain = precip_sum >= 1 mm)
 - [x] split.py, evaluate.py (metrics + results CSV in results/)
-- [ ] features (verify) · baselines · models · 3 services · client · README results
+- [x] baselines (persistence; results/*.csv)
+- [ ] features (verify) · models · 3 services · client · README results
 
 ## Grading criteria (criteria/criteria.pdf; * = mandatory)
 Mandatory:
