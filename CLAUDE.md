@@ -65,13 +65,15 @@ City → predictions for TOMORROW: max temperature (regression), rain yes/no + p
 - [x] EDA (distributions, persistence, rain persistence, seasonality, Spearman correlation; rain = precip_sum >= 1 mm)
 - [x] split.py, evaluate.py (metrics + results CSV in results/)
 - [x] baselines (persistence; results/*.csv)
-- [ ] features (verify) · models · 3 services · client · README results
+- [x] features (daily -> features.csv, lag/rolling/calendar)
+- [x] train.py (shared loop, Pipeline + TimeSeriesSplit tuning, merged results CSVs) + linear model (Ridge/LogReg)
+- [ ] models kNN, RandomForest, GradientBoosting, MLP · 3 services · client · README results
 
 ## Grading criteria (criteria/criteria.pdf; * = mandatory)
 Mandatory:
 - [~] Problem + dataset description* (EDA exists, text goes to README)
 - [~] Cleaning/formatting* (done in daily.csv; document scaling/encoding when used; `city` is NOT a feature)
-- [ ] Tune hyperparameters of >= 5 algorithms* (Ridge/LogReg, kNN, RandomForest, GradientBoosting/XGBoost, MLP)
+- [~] Tune hyperparameters of >= 5 algorithms* (1/5 done: linear) (Ridge/LogReg, kNN, RandomForest, GradientBoosting/XGBoost, MLP)
 - [ ] Thorough comparison of algorithms* (baselines + 5 models, all metrics, multiple splits; results table in CSV)
 - [ ] Deploy as REST API* (3 FastAPI services)
 - [ ] Client input UI* + [ ] communication with deployed models*

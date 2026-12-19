@@ -1,3 +1,5 @@
-model,target,split,mae,rmse
-persistence,wind,val,5.462162162162162,8.171094221753949
-persistence,wind,test,4.433081655480984,6.047566624729067
+model,target,split,mae,rmse,best_params,roc_auc,f1,brier
+persistence,wind,val,5.462162162162162,8.171094221753949,,,,
+persistence,wind,test,4.433081655480984,6.047566624729067,,,,
+linear,wind,val,4.864114254908981,7.170709946585953,{'model__alpha': 0.1},,,
+linear,wind,test,3.982948838532043,5.174977378433033,{'model__alpha': 0.1},,,

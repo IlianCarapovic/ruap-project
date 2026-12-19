@@ -35,6 +35,18 @@ CSV already exists; delete a file in `data/raw/` to refresh that city.
 Model evaluation tables are written to `results/` (one CSV per target:
 temperature, wind, rain).
 
+## Training and evaluation
+
+    python -m src.baselines     # persistence baselines -> results/
+    python -m src.train         # all models in MODELS (or: python -m src.train linear)
+
+`src/train.py` holds the shared loop: tune on `train` (TimeSeriesSplit, scaler
+inside a Pipeline), evaluate the best model on `val` (2026, train cities) and
+`test` (unseen cities). To add a model, add an entry to `MODELS` in
+`src/train.py` (estimator + parameter grid per target, grid keys prefixed with
+`model__`). Results are merged into `results/{temp,wind,rain}_results.csv`.
+Re-running `src.baselines` overwrites those CSVs, so run `src.train` afterwards.
+
 ## Project structure
 
 - `data/raw/`: data as downloaded from the API (committed)
