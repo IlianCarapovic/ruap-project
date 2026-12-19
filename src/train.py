@@ -12,6 +12,7 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 
 from src import config, evaluate
 from src.split import feature_columns, load_features, time_city_split
@@ -34,6 +35,11 @@ MODELS = {
         "wind": (Ridge(), {"model__alpha": [0.1, 1, 10, 100]}),
         "rain": (LogisticRegression(max_iter=1000, random_state=SEED),
                  {"model__C": [0.01, 0.1, 1, 10]}),
+    },
+    "knn": {
+        "temp": (KNeighborsRegressor(), {"model__n_neighbors": [5, 15, 30]}),
+        "wind": (KNeighborsRegressor(), {"model__n_neighbors": [5, 15, 30]}),
+        "rain": (KNeighborsClassifier(), {"model__n_neighbors": [5, 15, 30]}),
     },
 }
 

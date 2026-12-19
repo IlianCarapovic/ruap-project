@@ -1,5 +1,7 @@
 model,target,split,mae,rmse,best_params,roc_auc,f1,brier
 persistence,temp,val,2.024864864864865,2.715154888043418,,,,
 persistence,temp,test,2.0323545861297534,2.731874883722386,,,,
-linear,temp,val,1.9004074369815802,2.4519134679103525,{'model__alpha': 0.1},,,
-linear,temp,test,1.8722854147268766,2.4622785343795828,{'model__alpha': 0.1},,,
+linear,temp,val,1.9004074369815818,2.451913467910349,{'model__alpha': 0.1},,,
+linear,temp,test,1.8722854147268766,2.4622785343795783,{'model__alpha': 0.1},,,
+knn,temp,val,2.2850230230230233,2.9411117974793033,{'model__n_neighbors': 15},,,
+knn,temp,test,2.234064131245339,2.8209671048087612,{'model__n_neighbors': 15},,,
