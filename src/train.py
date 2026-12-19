@@ -14,6 +14,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+from sklearn.ensemble import GradientBoostingClassifier, GradientBoostingRegressor
 
 from src import config, evaluate
 from src.split import feature_columns, load_features, time_city_split
@@ -49,6 +50,14 @@ MODELS = {
                  {"model__max_depth": [8, 16, None]}),
         "rain": (RandomForestClassifier(n_estimators=100, random_state=SEED),
                  {"model__max_depth": [8, 16, None]}),
+    },
+    "gb": {
+        "temp": (GradientBoostingRegressor(n_estimators=100, random_state=SEED),
+                 {"model__learning_rate": [0.05, 0.1, 0.2]}),
+        "wind": (GradientBoostingRegressor(n_estimators=100, random_state=SEED),
+                 {"model__learning_rate": [0.05, 0.1, 0.2]}),
+        "rain": (GradientBoostingClassifier(n_estimators=100, random_state=SEED),
+                 {"model__learning_rate": [0.05, 0.1, 0.2]}),
     },
 }
 
