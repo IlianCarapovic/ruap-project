@@ -4,6 +4,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 RESULTS_DIR = ROOT / "results"
+MODELS_DIR = ROOT / "models"
 API_URL = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 HOURLY_VARS = ["temperature_2m", "precipitation", "wind_speed_10m", "pressure_msl", "relative_humidity_2m", "cloud_cover", "wind_direction_10m"]
 

@@ -7,6 +7,7 @@ Results are merged into results/{temp,wind,rain}_results.csv.
 """
 import sys
 
+import joblib
 import pandas as pd
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
@@ -92,6 +93,15 @@ def score(kind: str, y_true, pred) -> dict:
         return evaluate.classification_metrics(y_true, pred)
     return evaluate.regression_metrics(y_true, pred)
 
+def save_model(model: Pipeline, name: str, target: str) -> None:
+    """Save a fitted pipeline containing the scaler and model."""
+    config.MODELS_DIR.mkdir(parents=True, exist_ok=True)
+
+    path = config.MODELS_DIR / f"{name}_{target}.joblib"
+
+    joblib.dump(model, path, compress=3)
+
+    print(f"Model saved: {path.name}")
 
 def run_model(name: str, specs: dict, splits: dict, rows: list) -> None:
     """Tune on train, evaluate the best model on val and test, append rows."""
@@ -101,6 +111,7 @@ def run_model(name: str, specs: dict, splits: dict, rows: list) -> None:
         estimator, grid = specs[target]
         search = tune(estimator, grid, train[cols], train[y_col], kind)
         print(f"{name}/{target}: best {search.best_params_}")
+        save_model(search.best_estimator_, name, target)
         for split_name in ("val", "test"):
             df = splits[split_name]
             metrics = score(kind, df[y_col], predict(search, df[cols], kind))

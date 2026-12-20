@@ -1,6 +1,12 @@
 model,target,split,roc_auc,f1,brier,mae,rmse,best_params
 persistence,rain,val,0.6560202744052162,0.48891481913652274,0.26306306306306304,,,
 persistence,rain,test,0.6828475592613656,0.5169988276670574,0.23042505592841164,,,
+rf_threshold,rain,val,0.7850330351543907,0.5576208178438662,0.1531296289796931,,,"{'model__max_depth': 8, 'model__class_weight': None, 'threshold': 0.3}"
+rf_threshold,rain,test,0.8348349499013872,0.6072124756335283,0.13354023221547048,,,"{'model__max_depth': 8, 'model__class_weight': None, 'threshold': 0.3}"
+rf_balanced_threshold,rain,val,0.7849626772641075,0.5579584775086506,0.1794623085939625,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.45}"
+rf_balanced,rain,val,0.7849626772641075,0.5532900834105653,0.1794623085939625,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.5}"
+rf_balanced_threshold,rain,test,0.8358664995636579,0.5980565371024735,0.1560390436632109,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.45}"
+rf_balanced,rain,test,0.8358664995636579,0.6043851286939943,0.1560390436632109,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.5}"
 linear,rain,val,0.771633398559977,0.4411547002220577,0.1575992404716832,,,{'model__C': 0.01}
 linear,rain,test,0.8225781939184206,0.4074675324675325,0.1369544796408272,,,{'model__C': 0.01}
 knn,rain,val,0.7616713823767178,0.4017467248908297,0.1613787120453787,,,{'model__n_neighbors': 30}
@@ -11,9 +17,3 @@ gb,rain,val,0.7858426230932539,0.45830311820159536,0.15354087349191153,,,{'model
 gb,rain,test,0.8359375369986641,0.4879518072289157,0.1318818563898286,,,{'model__learning_rate': 0.05}
 mlp,rain,val,0.7766009489343377,0.4607977991746905,0.16051551439583994,,,"{'model__hidden_layer_sizes': (32,)}"
 mlp,rain,test,0.8202529018792201,0.4793028322440087,0.13718496815202033,,,"{'model__hidden_layer_sizes': (32,)}"
-rf_threshold,rain,val,0.7850330351543907,0.5576208178438662,0.1531296289796931,,,"{'model__max_depth': 8, 'model__class_weight': None, 'threshold': 0.3}"
-rf_threshold,rain,test,0.8348349499013872,0.6072124756335283,0.13354023221547048,,,"{'model__max_depth': 8, 'model__class_weight': None, 'threshold': 0.3}"
-rf_balanced_threshold,rain,val,0.7849626772641075,0.5579584775086506,0.1794623085939625,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.45}"
-rf_balanced,rain,val,0.7849626772641075,0.5532900834105653,0.1794623085939625,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.5}"
-rf_balanced_threshold,rain,test,0.8358664995636579,0.5980565371024735,0.1560390436632109,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.45}"
-rf_balanced,rain,test,0.8358664995636579,0.6043851286939943,0.1560390436632109,,,"{'model__max_depth': 8, 'model__class_weight': 'balanced', 'threshold': 0.5}"
