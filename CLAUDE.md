@@ -67,22 +67,24 @@ City → predictions for TOMORROW: max temperature (regression), rain yes/no + p
 - [x] baselines (persistence; results/*.csv)
 - [x] features (daily -> features.csv, lag/rolling/calendar)
 - [x] train.py (shared loop, Pipeline + TimeSeriesSplit tuning, merged results CSVs) + linear model (Ridge/LogReg)
-- [ ] models kNN, RandomForest, GradientBoosting, MLP + class imbalance + save models/*.joblib (colleague) · 3 services (owner + colleague) · client (Kreso) · README results
+- [x] models kNN, RandomForest, GradientBoosting, MLP + class imbalance (class_weight + threshold) + models/*.joblib saved + select_models.py (best by val)
+- [x] literature review (docs/literature.md), inferential statistics notebook
+- [ ] merge models-knn-rf-mlp -> main · 3 services (owner + colleague) · client (Kreso) · README results · pytest · SQLite
 
 ## Grading criteria (criteria/criteria.pdf; * = mandatory)
 Mandatory:
 - [~] Problem + dataset description* (EDA exists, text goes to README)
 - [~] Cleaning/formatting* (done in daily.csv; document scaling/encoding when used; `city` is NOT a feature)
-- [~] Tune hyperparameters of >= 5 algorithms* (1/5 done: linear) (Ridge/LogReg, kNN, RandomForest, GradientBoosting/XGBoost, MLP)
+- [~] Tune hyperparameters of >= 5 algorithms* (5/5 done) (Ridge/LogReg, kNN, RandomForest, GradientBoosting/XGBoost, MLP)
 - [ ] Thorough comparison of algorithms* (baselines + 5 models, all metrics, multiple splits; results table in CSV)
 - [ ] Deploy as REST API* (3 FastAPI services)
 - [ ] Client input UI* + [ ] communication with deployed models*
 
 Extras we WILL do:
 - [x] Descriptive statistics (EDA)
-- [ ] Literature review (5-8 sources, notes in `docs/literature.md`)
-- [ ] Inferential statistics (Kruskal-Wallis/ANOVA between cities, chi-square rain today->tomorrow, Mann-Whitney winter vs summer, CIs)
-- [ ] Class imbalance for rain (class_weight vs over/undersampling vs threshold tuning)
+- [x] Literature review (5-8 sources, notes in `docs/literature.md`)
+- [x] Inferential statistics (Kruskal-Wallis/ANOVA between cities, chi-square rain today->tomorrow, Mann-Whitney winter vs summer, CIs)
+- [x] Class imbalance for rain (class_weight vs over/undersampling vs threshold tuning)
 - [ ] Feature selection (filter: mutual information; wrapper: RFE/permutation importance)
 - [ ] Repeated experiments with different splits (TimeSeriesSplit + leave-city-out, fixed seeds)
 - [ ] Comparison with literature/external: Open-Meteo forecast as benchmark
